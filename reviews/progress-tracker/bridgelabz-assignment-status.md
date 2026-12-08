@@ -9,8 +9,8 @@
 | `html-practice` | HTML Assignment 1 written answers; Assignment 2 (20 individual HTML exercises); Assignment 3 (15 HTML exercises) | Existing branch head |
 | `css-practice` | CSS Assignments 5–9; 50 HTML/CSS pairs (100 source files) | `3562fda` |
 | `bootstrap-practice` | Bootstrap Assignment 10; 10 HTML/CSS pairs (20 source files) | `18c34f0` |
-| `revision-problems` | JavaScript Assignments 1–10; Assignments 3–10 added as 72 JS files, plus browser pages and JSON Server sample data for Assignments 9–10 | `79c327b` |
-| `reviews` | This progress report | To be pushed |
+| `revision-problems` | JavaScript Assignments 1–10; Assignments 3–8 added as 56 JS files, Assignment 9 added as 10 JS + 10 HTML files, Assignment 10 added as 6 JS + 6 HTML + 6 JSON files; Assignment 7 has 9 matching HTML demo pages | `8bb662c` |
+| `reviews` | Progress report and tracker | `f55f5a1` |
 
 ## Assignment details
 
@@ -22,15 +22,16 @@
 
 ### CSS
 - Assignments 5–9 have separate HTML and CSS files for each question.
-- Review each page in a browser at desktop and mobile widths. CSS solutions are authored as practice demonstrations; visual verification is still required.
+- Browser review at desktop and mobile widths is still required. The generated pages need question-by-question comparison with the detailed PDF requirements before mentor submission.
 
 ### Bootstrap
 - Assignment 10 has 10 separate HTML and CSS pairs.
-- Bootstrap 5.3.3 is loaded through the official jsDelivr CDN. The carousel page uses the Bootstrap bundle.
+- Bootstrap 5.3.3 is loaded through the jsDelivr CDN. The carousel page uses the Bootstrap bundle.
 
 ### JavaScript
 - Assignments 1–2 were already present in the repository.
 - Assignments 3–8 contain standalone JavaScript exercises.
+- Assignment 7 includes matching browser demo pages.
 - Assignment 9 contains jQuery scripts and matching HTML pages.
 - Assignment 10 contains AJAX/API scripts, matching HTML pages and separate JSON Server sample data files.
 
@@ -49,13 +50,13 @@ npx json-server --watch q06-user-registration-duplicate-check-db.json --port 300
 
 Install Axios for Question 6 and open the matching HTML page through a local development server. The browser must be able to reach the JSON Server port.
 
-## Verification still required
+## Remaining QA and evidence
 
-1. Run all Node-compatible JavaScript files with the installed Node.js version.
-2. Run browser-only exercises in a browser and check the console.
-3. Start each JSON Server instance and test GET/PATCH/POST requests.
-4. Check all CSS and Bootstrap pages at desktop, tablet and mobile widths.
+1. Run all Node-compatible JavaScript files with Node.js and fix any syntax/runtime issues.
+2. Run browser-only exercises and check the browser console.
+3. Start each JSON Server instance and test the API operations.
+4. Check CSS and Bootstrap pages at desktop, tablet and mobile widths, then reconcile each against its specific question.
 5. Capture and add the genuine VS Code screenshot for HTML Assignment 1, Question 7.
-6. Review the solutions against the PDF line-by-line before final mentor submission.
+6. Review every solution against the PDF line-by-line before final mentor submission.
 
-**Status:** source files and branch commits have been pushed for the listed work. The checklist above distinguishes pushed source code from machine-specific evidence and runtime/visual QA that has not been independently completed.
+**Status:** source files have been committed and pushed to the named branches. This is not yet a fully verified final submission: browser/runtime QA, detailed requirement reconciliation and the requested local screenshot remain outstanding.
