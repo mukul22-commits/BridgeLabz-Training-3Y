@@ -1,15 +1,15 @@
 # BridgeLabz Training — Submission Progress
-**Updated:** 8 December 2026  
+**Updated:** 8 December 2026 — submission guides added  
 **Repository:** [BridgeLabz-Training-3Y](https://github.com/mukul22-commits/BridgeLabz-Training-3Y)
 
 ## Branch and assignment inventory
 
 | Branch | Work present | Latest pushed commit |
 |---|---|---|
-| `html-practice` | HTML Assignment 1 written answers; Assignment 2 (20 individual HTML exercises); Assignment 3 (15 HTML exercises) | Existing branch head |
-| `css-practice` | CSS Assignments 5–9; 50 HTML/CSS pairs (100 source files) | `3562fda` |
-| `bootstrap-practice` | Bootstrap Assignment 10; 10 HTML/CSS pairs (20 source files) | `18c34f0` |
-| `revision-problems` | JavaScript Assignments 1–10; Assignments 3–8 added as 56 JS files, Assignment 9 added as 10 JS + 10 HTML files, Assignment 10 added as 6 JS + 6 HTML + 6 JSON files; Assignment 7 has 9 matching HTML demo pages | `f44c87d` |
+| `html-practice` | HTML Assignment 1 written answers; Assignment 2 (20 individual HTML exercises); Assignment 3 (15 HTML exercises); submission guide | `1692fe7` |
+| `css-practice` | CSS Assignments 5–9; 50 HTML/CSS pairs (100 source files); submission guide | `b900c5e` |
+| `bootstrap-practice` | Bootstrap Assignment 10; 10 HTML/CSS pairs (20 source files); submission guide | `c08b4cb` |
+| `revision-problems` | JavaScript Assignments 1–10; source fixes and submission guide | `fd49888` |
 | `reviews` | Progress report and tracker | `f55f5a1` |
 
 ## Assignment details
@@ -62,6 +62,10 @@ Install Axios for Question 6 and open the matching HTML page through a local dev
 
 - Added GitHub Actions workflow `.github/workflows/assignment-validation.yml` to run `node --check` across JavaScript files and parse every JSON file. First run passed: [Assignment Source Validation](https://github.com/mukul22-commits/BridgeLabz-Training-3Y/actions/runs/48110485462).
 - Independently inspected all six Assignment 10 JSON files: every collection has at least five sample records; Q4 has five users, five orders and five products.
+
+## Submission guides added
+
+Each work branch now has a `SUBMISSION-README.md` describing the folder organization and how to open/run its exercises. The guides also identify the required local screenshot and manual checks.
 
 ## Remaining QA and evidence
 
