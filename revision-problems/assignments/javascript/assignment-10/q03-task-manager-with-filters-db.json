@@ -3,27 +3,32 @@
     {
       "id": 1,
       "title": "Review requirements",
-      "status": "open"
+      "priority": "high",
+      "completed": false
     },
     {
       "id": 2,
       "title": "Build interface",
-      "status": "open"
+      "priority": "medium",
+      "completed": false
     },
     {
       "id": 3,
       "title": "Write tests",
-      "status": "done"
+      "priority": "high",
+      "completed": true
     },
     {
       "id": 4,
       "title": "Update README",
-      "status": "done"
+      "priority": "low",
+      "completed": true
     },
     {
       "id": 5,
       "title": "Deploy preview",
-      "status": "open"
+      "priority": "medium",
+      "completed": false
     }
   ]
 }
