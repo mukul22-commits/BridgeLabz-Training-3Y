@@ -1,0 +1,39 @@
+name: Assignment Source Validation
+
+on:
+  push:
+    branches:
+      - revision-problems
+    paths:
+      - "revision-problems/assignments/javascript/**"
+      - ".github/workflows/assignment-validation.yml"
+  pull_request:
+    branches:
+      - revision-problems
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+          done < <(find revision-problems/assignments/javascript -type f -name '*.js' -print0)
+      - name: Validate JSON data files
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))" "$file"
+          done < <(find revision-problems/assignments/javascript -type f -name '*.json' -print0)
