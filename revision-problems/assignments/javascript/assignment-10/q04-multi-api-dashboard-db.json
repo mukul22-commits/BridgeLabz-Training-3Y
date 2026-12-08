@@ -1,0 +1,24 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Asha"
+    },
+    {
+      "id": 2,
+      "name": "Ravi"
+    },
+    {
+      "id": 3,
+      "name": "Mina"
+    },
+    {
+      "id": 4,
+      "name": "Kabir"
+    },
+    {
+      "id": 5,
+      "name": "Sara"
+    }
+  ]
+}

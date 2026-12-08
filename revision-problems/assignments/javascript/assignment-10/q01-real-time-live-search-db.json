@@ -1,0 +1,34 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Keyboard",
+      "price": 49,
+      "image": "https://placehold.co/96x96?text=Keyboard"
+    },
+    {
+      "id": 2,
+      "name": "Studio Headphones",
+      "price": 89,
+      "image": "https://placehold.co/96x96?text=Audio"
+    },
+    {
+      "id": 3,
+      "name": "USB-C Hub",
+      "price": 35,
+      "image": "https://placehold.co/96x96?text=Hub"
+    },
+    {
+      "id": 4,
+      "name": "Webcam",
+      "price": 59,
+      "image": "https://placehold.co/96x96?text=Webcam"
+    },
+    {
+      "id": 5,
+      "name": "Desk Lamp",
+      "price": 28,
+      "image": "https://placehold.co/96x96?text=Lamp"
+    }
+  ]
+}
