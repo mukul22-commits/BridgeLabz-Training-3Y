@@ -1,6 +1,6 @@
-// Registration Form Validation
-// BridgeLabz ASSIGNMENT-09 — Question 10
-// Run with Node.js unless the exercise explicitly targets a browser.
+// Registration validation with email uniqueness checking for this browser session.
 "use strict";
-
-$("#registration").on("submit",function(event){event.preventDefault();const name=$("#name").val().trim(),email=$("#email").val().trim(),password=$("#password").val();const validEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);let valid=true;$("#registration input").css("border-color","");if(!name){$("#name").css("border-color","red");valid=false;}if(!validEmail){$("#email").css("border-color","red");valid=false;}if(password.length<8){$("#password").css("border-color","red");valid=false;}$("#status").text(valid?"Registration details are valid.":"Please correct the highlighted fields.");});
+const registeredEmails=new Set(['asha@example.com','ravi@example.com']);
+function validate(){const name=$('#name').val().trim();const email=$('#email').val().trim().toLowerCase();const password=$('#password').val();const errors={name:!name,email:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||registeredEmails.has(email),password:password.length<8};$('#name').css('border',errors.name?'2px solid red':'2px solid green');$('#email').css('border',errors.email?'2px solid red':'2px solid green');$('#password').css('border',errors.password?'2px solid red':'2px solid green');$('#name-error').text(errors.name?'Name is required.':'');$('#email-error').text(errors.email?(registeredEmails.has(email)?'Email already registered.':'Enter a valid email address.'):'');$('#password-error').text(errors.password?'Password must contain at least 8 characters.':'');return{valid:!Object.values(errors).some(Boolean),email};}
+$('#registration').on('input','input',validate);
+$('#registration').on('submit',function(e){e.preventDefault();const result=validate();if(!result.valid){$('#status').text('Please correct the highlighted fields.');return;}registeredEmails.add(result.email);$('#status').text('Registration successful.');this.reset();$('#registration input').css('border','');});

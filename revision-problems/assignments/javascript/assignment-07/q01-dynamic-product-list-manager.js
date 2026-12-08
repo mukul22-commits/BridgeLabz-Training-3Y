@@ -1,6 +1,11 @@
-// Dynamic Product List Manager
-// BridgeLabz ASSIGNMENT-07 — Question 1
-// Run with Node.js unless the exercise explicitly targets a browser.
+// Dynamic Product List Manager: delegated Edit/Delete and outside-click auto-save.
 "use strict";
-
-const list=document.querySelector("#products");document.querySelector("#add").addEventListener("click",()=>{const input=document.querySelector("#new-product");if(!input.value.trim())return;const li=document.createElement("li");li.textContent=input.value;const del=document.createElement("button");del.textContent="Delete";del.dataset.action="delete";li.append(del);list.append(li);input.value="";});list.addEventListener("click",event=>{if(event.target.dataset.action==="delete")event.target.closest("li").remove();});
+const list=document.querySelector('#products');
+const form=document.querySelector('#add-form');
+const input=document.querySelector('#new-product');
+const status=document.querySelector('#status');
+function save(item){const editor=item?.querySelector('.edit-input');if(!editor)return;const value=editor.value.trim();const name=item.querySelector('.product-name');if(value)name.textContent=value;else status.textContent='Product name cannot be empty; previous value kept.';editor.remove();name.hidden=false;item.querySelector('[data-action="edit"]').textContent='Edit';}
+function edit(item){if(item.querySelector('.edit-input'))return;const name=item.querySelector('.product-name');const editor=document.createElement('input');editor.className='edit-input';editor.value=name.textContent;editor.setAttribute('aria-label','Edit product name');name.hidden=true;item.insertBefore(editor,name.nextSibling);item.querySelector('[data-action="edit"]').textContent='Save';editor.focus();editor.select();editor.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save(item);}if(e.key==='Escape'){editor.value='';save(item);}});editor.addEventListener('blur',()=>save(item),{once:true});}
+form.addEventListener('submit',e=>{e.preventDefault();const value=input.value.trim();if(!value)return;const li=document.createElement('li');const name=document.createElement('span');name.className='product-name';name.textContent=value;li.append(name);for(const [action,label] of [['edit','Edit'],['delete','Delete']]){const button=document.createElement('button');button.type='button';button.dataset.action=action;button.textContent=label;li.append(button);}list.append(li);input.value='';status.textContent='Product added.';});
+list.addEventListener('click',e=>{const button=e.target.closest('button[data-action]');if(!button)return;const item=button.closest('li');if(button.dataset.action==='delete'){item.remove();status.textContent='Product deleted.';}else if(item.querySelector('.edit-input'))save(item);else edit(item);});
+document.addEventListener('pointerdown',e=>{const editor=list.querySelector('.edit-input');if(editor&&!editor.closest('li').contains(e.target))save(editor.closest('li'));});

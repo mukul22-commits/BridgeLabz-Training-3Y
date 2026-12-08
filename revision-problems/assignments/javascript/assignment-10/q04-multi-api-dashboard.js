@@ -1,6 +1,5 @@
-// Multi-API Dashboard
-// BridgeLabz ASSIGNMENT-10 — Question 4
-// Run with Node.js unless the exercise explicitly targets a browser.
+// Fetch all three collections from this question's own JSON Server database.
 "use strict";
-
-Promise.all(["https://jsonplaceholder.typicode.com/users","https://jsonplaceholder.typicode.com/posts"].map(url=>fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}))).then(([users,posts])=>{console.log({users:users.length,posts:posts.length});}).catch(console.error);
+const base='http://localhost:3004';
+const resources=['users','orders','products'];
+Promise.all(resources.map(async resource=>{const response=await fetch(base+'/'+resource);if(!response.ok)throw new Error(resource+' request failed: '+response.status);const data=await response.json();return[resource,data.length];})).then(results=>{for(const[resource,count]of results){const el=document.querySelector('#'+resource+'-total');el.className='value';el.textContent=count;}}).catch(error=>{document.querySelector('#warning').textContent='Some data could not be loaded. '+error.message;for(const resource of resources){const el=document.querySelector('#'+resource+'-total');if(el.classList.contains('skeleton')){el.className='value';el.textContent='Unavailable';}}});

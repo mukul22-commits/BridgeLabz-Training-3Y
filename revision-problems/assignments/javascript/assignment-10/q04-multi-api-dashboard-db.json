@@ -20,5 +20,59 @@
       "id": 5,
       "name": "Sara"
     }
+  ],
+  "orders": [
+    {
+      "id": 101,
+      "userId": 1,
+      "total": 1250
+    },
+    {
+      "id": 102,
+      "userId": 2,
+      "total": 780
+    },
+    {
+      "id": 103,
+      "userId": 3,
+      "total": 2150
+    },
+    {
+      "id": 104,
+      "userId": 4,
+      "total": 450
+    },
+    {
+      "id": 105,
+      "userId": 5,
+      "total": 990
+    }
+  ],
+  "products": [
+    {
+      "id": 201,
+      "name": "Keyboard",
+      "price": 1200
+    },
+    {
+      "id": 202,
+      "name": "Mouse",
+      "price": 650
+    },
+    {
+      "id": 203,
+      "name": "Monitor",
+      "price": 8500
+    },
+    {
+      "id": 204,
+      "name": "Webcam",
+      "price": 2400
+    },
+    {
+      "id": 205,
+      "name": "Headset",
+      "price": 1800
+    }
   ]
 }

@@ -1,6 +1,4 @@
-// User Registration Duplicate Check
-// BridgeLabz ASSIGNMENT-10 — Question 6
-// Run with Node.js unless the exercise explicitly targets a browser.
+// Axios GET duplicate check followed by POST to this question's own JSON Server.
 "use strict";
-
-async function register(user){const existing=await axios.get("http://localhost:3006/users",{params:{email:user.email}});if(existing.data.length)throw new Error("Email already registered");const created=await axios.post("http://localhost:3006/users",user);return created.data;}register({name:"Asha",email:"asha@example.com"}).then(console.log).catch(error=>console.error(error.message));
+const endpoint='http://localhost:3006/users';
+document.querySelector('#registration').addEventListener('submit',async event=>{event.preventDefault();const name=document.querySelector('#name').value.trim();const email=document.querySelector('#email').value.trim().toLowerCase();const status=document.querySelector('#status');const button=event.currentTarget.querySelector('button[type="submit"]');if(!name||!email){status.textContent='Enter both name and email.';return;}button.disabled=true;status.textContent='Checking email availability…';try{const existing=await axios.get(endpoint,{params:{email}});if(existing.data.length){status.textContent='Email already registered.';return;}const created=await axios.post(endpoint,{name,email});status.textContent='Registration successful. User ID: '+created.data.id;event.currentTarget.reset();}catch(error){status.textContent='Registration failed. Ensure JSON Server is running on port 3006.';console.error(error);}finally{button.disabled=false;}});
