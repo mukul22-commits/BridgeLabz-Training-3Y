@@ -1,3 +1,0 @@
-# CSS Assignments 5–9
-
-50 separate HTML/CSS exercise pairs are organized under `css-basics/assignment-05/`, `flexbox/assignment-06/`, `box-model/assignment-07/`, `pseudo-classes/assignment-08/`, and `responsive-design/assignment-09/`. Each HTML file links to its same-named CSS file. Open the HTML file directly in Chrome/Edge; no build step is needed. Resize the browser to check responsive breakpoints. Personalize sample text and verify images/visual behavior before submission. These are source implementations; do not claim manual browser QA unless performed.
