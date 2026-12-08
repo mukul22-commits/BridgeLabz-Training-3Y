@@ -10,7 +10,7 @@
 | `html-practice` | Supplementary HTML practice set: written answers, 20 Assignment 2 pages and 15 Assignment 3 pages | `1692fe7` |
 | `css-practice` | CSS Assignments 5–9; 50 question-specific HTML/CSS pairs | `18c08b7` |
 | `bootstrap-practice` | Bootstrap Assignment 10; 10 responsive HTML/CSS pairs using Bootstrap 5.3.3 CDN | `526e465` |
-| `revision-problems` | JavaScript Assignments 1–10, browser demo pages, six JSON Server databases and setup instructions | `daef810` |
+| `revision-problems` | JavaScript Assignments 1–10, browser demo pages, six JSON Server databases and setup instructions | `60d1f7b` |
 | `reviews` | Weekly review and this completion tracker | current |
 
 ## PDF assignment coverage
