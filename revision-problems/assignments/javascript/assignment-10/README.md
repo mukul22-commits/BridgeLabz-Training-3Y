@@ -16,7 +16,7 @@ Each question uses only its own database file. Start each server in a separate P
 Install JSON Server once:
 
 ```powershell
-npm install --global json-server
+npm install --global json-server@0.17.4
 ```
 
 Run each command from this directory in its own terminal:
