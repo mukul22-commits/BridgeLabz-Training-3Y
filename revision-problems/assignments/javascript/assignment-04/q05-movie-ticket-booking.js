@@ -1,6 +1,3 @@
-// Movie Ticket Booking
-// BridgeLabz ASSIGNMENT-04 — Question 5
-// Run with Node.js unless the exercise explicitly targets a browser.
 "use strict";
-
-const booking={movie:"Interstellar",seats:["A1","A2"],email:"guest@example.com"};const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;function validateBooking(b){if(!b.movie||!b.seats.length||!email.test(b.email))throw new Error("Invalid booking details");return {...b,total:b.seats.length*180};}console.log(validateBooking(booking));
+function createBooking({name,email,seats}){const count=Number(seats);if(!/^[A-Za-z ]+$/.test(name.trim()))throw new Error("Name must contain letters and spaces only.");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error("Enter a valid email.");if(!Number.isInteger(count)||count<1||count>10)throw new Error("Seats must be 1 to 10.");return {name:name.trim(),email,seats:count};}
+if(typeof document!=="undefined"){document.querySelector("#bookingForm")?.addEventListener("submit",event=>{event.preventDefault();const output=document.querySelector("#ticket");try{const b=createBooking(Object.fromEntries(new FormData(event.currentTarget)));output.textContent=`Booking confirmed\nName: ${b.name}\nEmail: ${b.email}\nSeats: ${b.seats}`;output.className="success";}catch(error){output.textContent=error.message;output.className="error";}});}else console.log(createBooking({name:"Asha Rao",email:"asha@example.com",seats:2}));

@@ -1,6 +1,3 @@
-// Login Form Validation
-// BridgeLabz ASSIGNMENT-04 — Question 7
-// Run with Node.js unless the exercise explicitly targets a browser.
 "use strict";
-
-const credentials={username:"mukul_dev",password:"SecurePass8"};const valid= /^[a-zA-Z0-9_]{4,20}$/.test(credentials.username)&&credentials.password.length>=8;console.log(valid?"Credentials accepted":"Invalid username or password");
+function validateLogin(username,password){const errors=[];if(!/^.{5,}$/.test(username))errors.push("Username must contain at least 5 characters.");if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(password))errors.push("Password must be 8+ characters with uppercase, lowercase, number and special character.");return errors;}
+if(typeof document!=="undefined"){document.querySelector("#loginForm")?.addEventListener("submit",event=>{event.preventDefault();const d=Object.fromEntries(new FormData(event.currentTarget));const errors=validateLogin(d.username,d.password);const out=document.querySelector("#loginResult");out.textContent=errors.join(" ")||"Login details are valid.";out.className=errors.length?"error":"success";});}else console.log(validateLogin("mukul_dev","SecurePass8!"));

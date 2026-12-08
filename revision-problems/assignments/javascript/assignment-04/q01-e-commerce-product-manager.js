@@ -1,7 +1,3 @@
-// E-Commerce Product Manager
-// BridgeLabz ASSIGNMENT-04 — Question 1
-// Run with Node.js unless the exercise explicitly targets a browser.
 "use strict";
-
-class Product{constructor(id,name,price,category){Object.assign(this,{id,name,price,category});}applyDiscount(rate){this.price*=1-rate;}details(){return `${this.name} (${this.category}) - ₹${this.price.toFixed(2)}`;}}
-const products=[new Product(1,"Keyboard",1499,"Accessories"),new Product(2,"Mouse",799,"Accessories")];products[0].applyDiscount(.1);console.log(products.filter(p=>p.price>1000).map(p=>p.details()));
+class Product{constructor(id,name,price,category){Object.assign(this,{id,name,price,category});}applyDiscount(percent){if(percent<0||percent>100)throw new RangeError("Discount must be 0–100");this.price*=1-percent/100;}getDetails(){return `#${this.id} ${this.name} | ${this.category} | ₹${this.price.toFixed(2)}`;}}
+const products=[new Product(1,"Keyboard",1499,"Accessories"),new Product(2,"Mouse",799,"Accessories"),new Product(3,"Monitor",8999,"Displays")];products[0].applyDiscount(10);console.table(products.filter(p=>p.price>1000).map(p=>({id:p.id,name:p.name,price:p.price.toFixed(2)})));

@@ -1,6 +1,4 @@
-// Dynamic Object Updater
-// BridgeLabz ASSIGNMENT-04 — Question 8
-// Run with Node.js unless the exercise explicitly targets a browser.
 "use strict";
-
-const user={name:"John",email:"john@mail.com",age:21};function updateUser(current,changes){const next={...current,...changes};if(next.age<0||next.age>120)throw new RangeError("Age must be between 0 and 120");return next;}console.log(updateUser(user,{name:"Mukul",age:22}));
+const user={name:"John",email:"john@mail.com",age:21};
+function updateUser(data){const next={name:data.name.trim(),email:data.email.trim(),age:Number(data.age)};if(!next.name||!/^\S+@\S+\.\S+$/.test(next.email)||!Number.isInteger(next.age)||next.age<0)throw new Error("Enter valid name, email and age.");Object.assign(user,next);return user;}
+if(typeof document!=="undefined"){const form=document.querySelector("#userForm"),output=document.querySelector("#userOutput");const render=()=>output.textContent=JSON.stringify(user,null,2);render();form?.addEventListener("submit",event=>{event.preventDefault();try{updateUser(Object.fromEntries(new FormData(form)));render();}catch(error){output.textContent=error.message;}});}else console.log(updateUser({name:"Mukul",email:"mukul@example.com",age:"22"}));
