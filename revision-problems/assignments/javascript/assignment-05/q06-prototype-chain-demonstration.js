@@ -1,6 +1,13 @@
-// Prototype Chain Demonstration
-// BridgeLabz ASSIGNMENT-05 — Question 6
-// Run with Node.js unless the exercise explicitly targets a browser.
 "use strict";
-
-function Animal(name){this.name=name;}Animal.prototype.describe=function(){return this.name+" is an animal";};function Dog(name,breed){Animal.call(this,name);this.breed=breed;}Dog.prototype=Object.create(Animal.prototype);Dog.prototype.constructor=Dog;const dog=new Dog("Bruno","Labrador");console.log(dog.describe(),dog.breed);
+// Q6: Prototype chain Person -> Faculty -> Professor.
+function Person(name){this.name=name;}
+Person.prototype.introduce=function(){return `My name is ${this.name}.`;};
+function Faculty(name,department){Person.call(this,name);this.department=department;}
+Faculty.prototype=Object.create(Person.prototype);Faculty.prototype.constructor=Faculty;
+Faculty.prototype.teach=function(){return `I teach in ${this.department}.`;};
+function Professor(name,department,subject){Faculty.call(this,name,department);this.subject=subject;}
+Professor.prototype=Object.create(Faculty.prototype);Professor.prototype.constructor=Professor;
+Professor.prototype.research=function(){return `My research area is ${this.subject}.`;};
+const professor=new Professor("Dr. Meera Rao","Computer Science","Artificial Intelligence");
+console.log(professor.introduce());console.log(professor.teach());console.log(professor.research());
+console.log("All prototype links:",professor instanceof Professor,professor instanceof Faculty,professor instanceof Person);

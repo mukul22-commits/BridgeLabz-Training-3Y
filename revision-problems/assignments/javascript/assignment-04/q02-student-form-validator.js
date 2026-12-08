@@ -1,6 +1,7 @@
+// Student Form Validator
+// BridgeLabz ASSIGNMENT-04 — Question 2
+// Run with Node.js unless the exercise explicitly targets a browser.
 "use strict";
-// Q2: Validate name, email, phone and password. Browser form markup is in the matching HTML file.
-const patterns={name:/^[A-Za-z ]+$/,email:/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,phone:/^\d{10}$/,password:/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/};
-function validateStudent(data){const errors={};for(const [field,pattern] of Object.entries(patterns)){if(!pattern.test(String(data[field]??"").trim()))errors[field]=`Invalid ${field}`;}return errors;}
-if(typeof document!=="undefined"){const form=document.querySelector("#studentForm");form?.addEventListener("submit",event=>{event.preventDefault();const data=Object.fromEntries(new FormData(form));const errors=validateStudent(data);form.querySelectorAll("[name]").forEach(input=>{const error=errors[input.name];input.classList.toggle("is-invalid",!!error);input.classList.toggle("is-valid",!error);const message=input.parentElement.querySelector(".error");if(message)message.textContent=error||"";});document.querySelector("#result").textContent=Object.keys(errors).length?"Please correct the highlighted fields.":"Student details are valid.";});}
-else console.log(validateStudent({name:"Asha Rao",email:"asha@example.com",phone:"9876543210",password:"Secure@123"}));
+
+const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;function validateStudent(student){const errors=[];if(!student.name.trim())errors.push("Name is required");if(!emailPattern.test(student.email))errors.push("Email is invalid");return errors;}
+console.log(validateStudent({name:"Asha",email:"asha@example.com"}));
