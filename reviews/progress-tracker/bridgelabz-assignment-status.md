@@ -9,7 +9,7 @@
 | `html-practice` | HTML Assignment 1 written answers; Assignment 2 (20 individual HTML exercises); Assignment 3 (15 HTML exercises) | Existing branch head |
 | `css-practice` | CSS Assignments 5–9; 50 HTML/CSS pairs (100 source files) | `3562fda` |
 | `bootstrap-practice` | Bootstrap Assignment 10; 10 HTML/CSS pairs (20 source files) | `18c34f0` |
-| `revision-problems` | JavaScript Assignments 1–10; Assignments 3–8 added as 56 JS files, Assignment 9 added as 10 JS + 10 HTML files, Assignment 10 added as 6 JS + 6 HTML + 6 JSON files; Assignment 7 has 9 matching HTML demo pages | `8bb662c` |
+| `revision-problems` | JavaScript Assignments 1–10; Assignments 3–8 added as 56 JS files, Assignment 9 added as 10 JS + 10 HTML files, Assignment 10 added as 6 JS + 6 HTML + 6 JSON files; Assignment 7 has 9 matching HTML demo pages | `7c9e416` |
 | `reviews` | Progress report and tracker | `f55f5a1` |
 
 ## Assignment details
@@ -49,6 +49,16 @@ npx json-server --watch q06-user-registration-duplicate-check-db.json --port 300
 ```
 
 Install Axios for Question 6 and open the matching HTML page through a local development server. The browser must be able to reach the JSON Server port.
+
+## Corrections committed on 8 December 2026
+
+- Assignment 7 Q1: inline edit/save, delete, parent-level event delegation and outside-click auto-save.
+- Assignment 9 Q5: corrected the employee hierarchy markup and selectors; added manager highlighting, contact reveal, department highlighting, random sibling selection and team collapse/expand.
+- Assignment 9 Q6: added dynamic topics, per-topic `.on()` handlers, `.off()` when removing a selected topic, and inserted success messages.
+- Assignment 9 Q9: loaded jQuery 1.12.4 and 3.7.1 simultaneously with `noConflict(true)`; separated carousel/widgets from modal/tooltips.
+- Assignment 9 Q10: added live validation, inline errors, red/green borders and session-level email uniqueness checks.
+- Assignment 10 Q4: replaced unrelated external API calls with the question-specific JSON Server `/users`, `/orders` and `/products` resources; added five sample records per resource, loading skeletons and partial-failure reporting.
+- Assignment 10 Q6: implemented the form-based Axios GET duplicate check and POST registration against its own `users` resource.
 
 ## Remaining QA and evidence
 
